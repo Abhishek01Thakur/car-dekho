@@ -43,7 +43,10 @@ EMBEDDING_MODEL=text-embedding-3-large
 AZURE_BLOB_CONNECTION_STRING=...
 
 # Frontend
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+# In the Docker stack the browser reaches the backend through NGINX, so this is "/api"
+# (set as a build arg in docker-compose.yml). Use the absolute URL below only when
+# running the frontend directly with `npm run dev` against a local backend.
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000   # dev (no Docker); Docker build uses /api
 ```
 
 ---
@@ -63,12 +66,18 @@ docker compose exec backend python scripts/seed.py
 
 **Services:** `frontend` · `backend` · `postgres` · `redis` · `qdrant` · `nginx`
 
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:3000 |
-| Backend API | http://localhost:8000 |
-| Swagger UI | http://localhost:8000/docs |
-| Qdrant dashboard | http://localhost:6333/dashboard |
+**Open the app at the NGINX URL (port 8080), not the raw frontend port** — the
+frontend calls the backend through the `/api` prefix, which only resolves via NGINX.
+NGINX is published on `8080` because host port `80` is commonly occupied on Windows.
+
+| Entry point | URL | Notes |
+|---|---|---|
+| **App (use this)** | http://localhost:8080 | Frontend + API behind NGINX |
+| API via NGINX | http://localhost:8080/api | e.g. `POST /api/auth/login` |
+| Backend API (direct) | http://localhost:8000 | Bypasses NGINX; for debugging |
+| Swagger UI | http://localhost:8000/docs | Interactive OpenAPI UI |
+| Frontend (direct) | http://localhost:3000 | ⚠️ Raw Next.js — `/api` calls 404 here |
+| Qdrant dashboard | http://localhost:6333/dashboard | Vector store UI |
 
 ---
 

@@ -68,11 +68,25 @@ docker compose up --build
 
 Services started: `frontend` · `backend` · `postgres` · `redis` · `qdrant` · `nginx`
 
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:3000 |
-| Backend API | http://localhost:8000 |
-| API Docs (Swagger) | http://localhost:8000/docs |
+Then apply migrations and seed the catalog:
+
+```bash
+docker compose exec backend alembic upgrade head
+docker compose exec backend python scripts/seed.py
+```
+
+**Open the app at the NGINX URL below (port 8080), not the raw frontend port.** The
+frontend talks to the backend through the `/api` prefix, which only resolves when
+served via NGINX. (NGINX is published on `8080` because host port `80` is commonly
+occupied on Windows.)
+
+| Entry point | URL | Notes |
+|---|---|---|
+| **App (use this)** | http://localhost:8080 | Frontend + API behind NGINX |
+| API via NGINX | http://localhost:8080/api | e.g. `POST /api/auth/login` |
+| Backend API (direct) | http://localhost:8000 | Bypasses NGINX; for debugging |
+| API Docs (Swagger) | http://localhost:8000/docs | Interactive OpenAPI UI |
+| Frontend (direct) | http://localhost:3000 | ⚠️ Raw Next.js — `/api` calls 404 here |
 
 See the [Deployment Guide](./docs/deployment-guide.md) for environment configuration and cloud deployment.
 
