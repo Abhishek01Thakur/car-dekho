@@ -36,7 +36,10 @@ cost estimation, comparison reports, review summaries, and variant guidance.
 
 **Backend:** FastAPI · Python 3.13 · Pydantic v2 · SQLAlchemy · Alembic · Uvicorn · Gunicorn · Celery · Redis
 
-**AI:** LangGraph · LangChain · OpenAI GPT-5.5 / Gemini 2.5 Pro · OpenAI Embeddings · Qdrant (vector DB)
+**AI:** LangGraph · LangChain · Qdrant (vector DB) · provider-agnostic LLM layer over an OpenAI-compatible API
+
+- **Chat / reasoning LLM:** OpenAI GPT · Google Gemini 2.5 · **Ollama — Llama 3.1 8B (local, default for dev)**, selectable via `LLM_PROVIDER` / `OPENAI_BASE_URL`
+- **Embeddings (provider-aware):** OpenAI `text-embedding-3-large` (3072-d) · Gemini `text-embedding-004` (768-d) · Ollama `nomic-embed-text` (768-d)
 
 **Data & Infra:** PostgreSQL · Redis · Azure Blob Storage · Docker · Docker Compose · GitHub Actions · Azure Container Apps · NGINX
 
