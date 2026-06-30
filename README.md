@@ -1,0 +1,105 @@
+# CarCompass AI
+
+**AI-Native Personalized Car Buying Assistant**
+
+> Helping users move from *"I don't know what car to buy"* to *"I'm confident in my decision."*
+
+CarCompass AI is an intelligent car recommendation platform that transforms the
+traditional car discovery process into an AI-guided buying journey. Instead of
+manually filtering hundreds of cars, users interact with an **AI Buying Advisor**
+that understands their needs, budget, driving habits, and future plans before
+recommending a personalized shortlist — with transparent reasoning, ownership
+cost estimation, comparison reports, review summaries, and variant guidance.
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 🗣️ AI Buying Conversation | Dynamic, natural-language interview to capture buyer intent |
+| 🧬 Buyer Persona Generation | Builds an intelligent profile (e.g., *Budget Conscious, Family Friendly, City Driver*) |
+| 🎯 Personalized Recommendations | Top 3–5 cars with match score, pros, cons, and reasoning |
+| 🔍 Explainable AI | Explains *why this car*, *why not another*, *why this variant* |
+| ⚖️ Smart Comparison | Side-by-side comparison across price, safety, mileage, cost & more |
+| 📝 AI Review Summarizer | Condenses thousands of reviews into sentiment & common complaints |
+| 💰 Ownership Cost Calculator | 5-year cost estimate (fuel, insurance, maintenance, depreciation) |
+| 🚗 Variant Recommendation | Best-value, luxury, and budget variant guidance |
+| 🧠 Conversation Memory | Remembers context and updates recommendations dynamically |
+| 📄 AI Report Generation | Downloadable buyer report with full reasoning |
+
+---
+
+## 🏗️ Tech Stack
+
+**Frontend:** Next.js 15 · React 19 · TypeScript · TailwindCSS · shadcn/ui · TanStack Query · Zustand · Framer Motion · React Hook Form · Zod · Axios
+
+**Backend:** FastAPI · Python 3.13 · Pydantic v2 · SQLAlchemy · Alembic · Uvicorn · Gunicorn · Celery · Redis
+
+**AI:** LangGraph · LangChain · OpenAI GPT-5.5 / Gemini 2.5 Pro · OpenAI Embeddings · Qdrant (vector DB)
+
+**Data & Infra:** PostgreSQL · Redis · Azure Blob Storage · Docker · Docker Compose · GitHub Actions · Azure Container Apps · NGINX
+
+---
+
+## 📚 Documentation
+
+| Document | Purpose |
+|---|---|
+| [Business Requirements](./docs/business-requirements.md) | Vision, goals, functional & business rules |
+| [Technical Requirements](./docs/technical-requirements.md) | Stack, modules, endpoints, performance targets |
+| [Architecture](./docs/architecture.md) | System architecture & AI pipeline |
+| [API Documentation](./docs/api-documentation.md) | REST endpoints reference |
+| [Database Schema (ER)](./docs/database-schema.md) | Tables and relationships |
+| [AI Agents & Prompts](./docs/ai-agents-and-prompts.md) | Agent roles & prompt engineering |
+| [Backend Implementation](./docs/backend-implementation.md) | What was built in `backend/`, how to run & verify it |
+| [Deployment Guide](./docs/deployment-guide.md) | Local setup & cloud deployment |
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# Clone and start all services
+git clone <repo-url>
+cd Car-dekho
+docker compose up --build
+```
+
+Services started: `frontend` · `backend` · `postgres` · `redis` · `qdrant` · `nginx`
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend API | http://localhost:8000 |
+| API Docs (Swagger) | http://localhost:8000/docs |
+
+See the [Deployment Guide](./docs/deployment-guide.md) for environment configuration and cloud deployment.
+
+---
+
+## 📁 Repository Structure
+
+```
+.
+├── frontend/          # Next.js 15 application
+├── backend/           # FastAPI application
+├── docker/            # Dockerfiles & compose configs
+├── infrastructure/    # IaC / Azure resources
+├── docs/              # Project documentation
+├── prompts/           # LLM prompt templates
+├── scripts/           # Utility & seed scripts
+└── tests/             # Test suites
+```
+
+---
+
+## 🎯 Success Criteria
+
+- Users receive **personalized** and **explainable** recommendations
+- Users trust AI suggestions and reduce decision time
+- High engagement with production-ready, scalable architecture
+
+---
+
+*Version 1.0 · Owner: Product Team · Prepared for the CarDekho AI-Native Take-Home Assignment*
