@@ -1,30 +1,31 @@
 """Embedding generation.
 
-Provider-aware: OpenAI (``text-embedding-3-large``, 3072-dim) or Gemini
-(``text-embedding-004``, 768-dim), selected by ``LLM_PROVIDER`` so a single
-key powers both chat and embeddings. Embeddings are stored in Qdrant keyed by
-``cars.id`` / ``reviews.id`` — never in Postgres (see CLAUDE.md). SDKs are
-imported lazily so importing this module needs no API key.
+Provider-aware and independent of the chat provider (see settings.embeddings_*),
+so a chat-only provider like Groq / OpenRouter / Anthropic can be paired with a
+real embeddings backend (OpenAI, an OpenAI-compatible server like Ollama, or
+Gemini). Embeddings are stored in Qdrant keyed by ``cars.id`` / ``reviews.id`` —
+never in Postgres (see CLAUDE.md). SDKs are imported lazily so importing this
+module needs no API key.
 """
 
 from __future__ import annotations
 
 from app.config import settings
 
-# Output dimensionality of each provider's embedding model. Used to size the
-# Qdrant collections; the active value depends on LLM_PROVIDER. Changing
-# provider therefore requires recreating the collections (re-seed).
+# Output dimensionality of each provider's default embedding model. Used to size
+# the Qdrant collections; changing the model/provider requires a re-seed.
 _OPENAI_EMBEDDING_DIM = 3072  # text-embedding-3-large
 _GEMINI_EMBEDDING_DIM = 768  # text-embedding-004
 
 
-def _use_gemini() -> bool:
-    return settings.llm_provider == "gemini"
+def _provider() -> str:
+    """Which backend serves embeddings: explicit override, else follow chat."""
+    if settings.embeddings_provider:
+        return settings.embeddings_provider.lower()
+    return "gemini" if settings.llm_provider == "gemini" else "openai"
 
 
-# Auto default by provider; an explicit settings.embedding_dim (>0) wins so
-# OpenAI-compatible servers like Ollama (nomic-embed-text = 768) can be used.
-_AUTO_DIM = _GEMINI_EMBEDDING_DIM if settings.llm_provider == "gemini" else _OPENAI_EMBEDDING_DIM
+_AUTO_DIM = _GEMINI_EMBEDDING_DIM if _provider() == "gemini" else _OPENAI_EMBEDDING_DIM
 EMBEDDING_DIM = settings.embedding_dim or _AUTO_DIM
 
 _openai_client = None
@@ -36,9 +37,11 @@ def _get_openai_client():
     if _openai_client is None:
         from openai import AsyncOpenAI
 
+        # Embeddings endpoint/key default to the OpenAI chat ones but can be set
+        # independently (e.g. point embeddings at a local Ollama while chat uses Groq).
         _openai_client = AsyncOpenAI(
-            api_key=settings.openai_api_key,
-            base_url=settings.openai_base_url or None,
+            api_key=settings.embeddings_api_key or settings.openai_api_key,
+            base_url=(settings.embeddings_base_url or settings.openai_base_url) or None,
         )
     return _openai_client
 
@@ -48,7 +51,7 @@ def _ensure_gemini() -> None:
     if not _gemini_configured:
         import google.generativeai as genai
 
-        genai.configure(api_key=settings.gemini_api_key)
+        genai.configure(api_key=settings.embeddings_api_key or settings.gemini_api_key)
         _gemini_configured = True
 
 
@@ -57,7 +60,7 @@ async def embed_text(text: str) -> list[float]:
 
 
 async def embed_texts(texts: list[str]) -> list[list[float]]:
-    if _use_gemini():
+    if _provider() == "gemini":
         return await _embed_texts_gemini(texts)
     return await _embed_texts_openai(texts)
 
@@ -84,6 +87,6 @@ async def _embed_texts_gemini(texts: list[str]) -> list[list[float]]:
     embeddings = result["embedding"]
     # The API returns a flat list for a single string and a list-of-lists for a
     # batch. We always pass a list, but normalize defensively either way.
-    if embeddings and isinstance(embeddings[0], (int, float)):
+    if embeddings and isinstance(embeddings[0], int | float):
         return [embeddings]  # type: ignore[list-item]
     return embeddings

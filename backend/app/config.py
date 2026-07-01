@@ -62,6 +62,13 @@ class Settings(BaseSettings):
     # 3072 for OpenAI text-embedding-3-large). Override for other models, e.g.
     # Ollama nomic-embed-text = 768. Changing it requires a re-seed.
     embedding_dim: int = 0
+    # Embeddings may use a DIFFERENT provider/endpoint than chat — essential when
+    # the chat provider offers no embeddings API (Groq, OpenRouter, Anthropic, …).
+    # "" = follow llm_provider; else "openai" (incl. OpenAI-compatible like Ollama)
+    # or "gemini". The *_base_url / *_api_key default to the OpenAI chat ones.
+    embeddings_provider: str = ""
+    embeddings_base_url: str = ""
+    embeddings_api_key: str = ""
     # Max seconds to wait for an LLM explanation before falling back to the
     # deterministic one. 0 = no limit. Useful with slow local models (Ollama).
     llm_request_timeout: int = 0

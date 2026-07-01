@@ -38,8 +38,8 @@ cost estimation, comparison reports, review summaries, and variant guidance.
 
 **AI:** LangGraph · LangChain · Qdrant (vector DB) · provider-agnostic LLM layer over an OpenAI-compatible API
 
-- **Chat / reasoning LLM:** OpenAI GPT · Google Gemini 2.5 · **Ollama — Llama 3.1 8B (local, default for dev)**, selectable via `LLM_PROVIDER` / `OPENAI_BASE_URL`
-- **Embeddings (provider-aware):** OpenAI `text-embedding-3-large` (3072-d) · Gemini `text-embedding-004` (768-d) · Ollama `nomic-embed-text` (768-d)
+- **Chat / reasoning LLM — bring your own key/subscription.** Works with any OpenAI-compatible provider via `OPENAI_BASE_URL`: **OpenAI · Groq · OpenRouter · Anthropic Claude · DeepSeek · Mistral · xAI Grok · Ollama / LM Studio (local)** — plus **Google Gemini** natively. Selected in `.env` (`LLM_PROVIDER` / `OPENAI_BASE_URL` / `OPENAI_MODEL`); see [`.env.example`](./.env.example) for copy-paste presets. Default for local dev is **Ollama — Llama 3.1 8B** (free, offline).
+- **Embeddings (independent of the chat provider):** OpenAI `text-embedding-3-*` · Gemini `text-embedding-004` · Ollama `nomic-embed-text`. Configure separately via `EMBEDDINGS_PROVIDER` / `EMBEDDINGS_BASE_URL` so a chat-only provider (Groq, Claude, …) can still power semantic search.
 
 **Data & Infra:** PostgreSQL · Redis · Azure Blob Storage · Docker · Docker Compose · GitHub Actions · Azure Container Apps · NGINX
 
