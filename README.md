@@ -62,16 +62,55 @@ cost estimation, comparison reports, review summaries, and variant guidance.
 
 ## 🚀 Quick Start
 
+**1. Clone the repo**
+
 ```bash
-# Clone and start all services
 git clone <repo-url>
 cd Car-dekho
+```
+
+**2. Create your `.env` and add an AI provider key** *(required for the AI advisor)*
+
+The app needs an LLM key/endpoint to power the advisor. Copy the template and fill in
+**one** provider. `.env` is gitignored, so your keys stay local — never commit it.
+
+```bash
+cp .env.example .env
+```
+
+<details open>
+<summary><b>Example: using Google Gemini (free tier)</b></summary>
+
+1. Get a free API key at **https://aistudio.google.com** → *Get API key* (it starts with `AIzaSy…`).
+2. Open `.env` and set these lines (format matters: `KEY=VALUE`, **no spaces around `=`**):
+
+```env
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=AIzaSy...your-key-here...
+GEMINI_MODEL=gemini-2.5-flash
+GEMINI_EMBEDDING_MODEL=text-embedding-004
+EMBEDDING_DIM=768
+JWT_SECRET=change-me-to-a-random-string
+```
+
+3. Comment out / remove the default **Ollama** block so it doesn't take precedence.
+
+</details>
+
+> Prefer another provider? `.env.example` has copy-paste presets for **OpenAI, Groq,
+> OpenRouter, Anthropic Claude, DeepSeek, Mistral, xAI, Ollama/LM Studio (local, free), and Gemini** —
+> uncomment the one you want. Hosted providers require an internet connection without
+> TLS interception; on a locked-down corporate network use the local **Ollama** option.
+
+**3. Start all services**
+
+```bash
 docker compose up --build
 ```
 
 Services started: `frontend` · `backend` · `postgres` · `redis` · `qdrant` · `nginx`
 
-Then apply migrations and seed the catalog:
+**4. Apply migrations and seed the catalog**
 
 ```bash
 docker compose exec backend alembic upgrade head
