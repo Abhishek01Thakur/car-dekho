@@ -97,10 +97,16 @@ JWT_SECRET=change-me-to-a-random-string
 
 </details>
 
-> Prefer another provider? `.env.example` has copy-paste presets for **OpenAI, Groq,
-> OpenRouter, Anthropic Claude, DeepSeek, Mistral, xAI, Ollama/LM Studio (local, free), and Gemini** —
-> uncomment the one you want. Hosted providers require an internet connection without
-> TLS interception; on a locked-down corporate network use the local **Ollama** option.
+> **Gemini is just one example — the `.env.example` file already ships ready-to-use
+> templates for many other LLMs.** Open it and you'll find copy-paste preset blocks for
+> **OpenAI, Groq, OpenRouter, Anthropic Claude, DeepSeek, Mistral, xAI Grok, Ollama /
+> LM Studio (local, free), and Google Gemini**. To switch providers, just **uncomment the
+> block you want and fill in its key** (comment out the others) — no code changes needed.
+>
+> Notes: hosted providers need an internet connection without TLS interception; on a
+> locked-down corporate network use the local **Ollama** option. Chat-only providers
+> (Groq, Claude, xAI, …) have no embeddings API, so the file also includes `EMBEDDINGS_*`
+> recipes to route embeddings to a separate backend (e.g. Gemini or Ollama).
 
 **3. Start all services**
 
