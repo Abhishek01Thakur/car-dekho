@@ -242,17 +242,341 @@ CATALOG = [
             annual_running_km=18000,
         ),
     },
+    {
+        "car": dict(
+            brand="Maruti Suzuki",
+            model="Baleno",
+            body_type="Hatchback",
+            fuel="petrol",
+            transmission="Manual",
+            safety_rating=4,
+            base_price=700000,
+            mileage=22.9,
+            seats=5,
+            resale_value=63.0,
+            features={"airbags": 6, "infotainment": True, "heads_up_display": True},
+            dimensions={"length_mm": 3990, "boot_l": 318},
+            available_cities=ALL_METROS,
+        ),
+        "variants": [
+            ("Sigma", 700000, "budget", {"touchscreen": False}),
+            ("Delta", 800000, "value", {"touchscreen": True, "alloy_wheels": True}),
+            ("Alpha", 950000, "luxury", {"heads_up_display": True, "surround_camera": True}),
+        ],
+        "reviews": [
+            (5, "Spacious cabin and excellent fuel economy.", "owner"),
+            (4, "Feature-rich for the price; light steering is city-friendly.", "expert"),
+        ],
+        "ownership": dict(
+            fuel_cost=300000,
+            insurance=82000,
+            maintenance=58000,
+            service=40000,
+            depreciation=250000,
+            five_year_total=730000,
+            annual_running_km=12000,
+        ),
+    },
+    {
+        "car": dict(
+            brand="Tata",
+            model="Nexon",
+            body_type="SUV",
+            fuel="petrol",
+            transmission="Automatic",
+            safety_rating=5,
+            base_price=800000,
+            mileage=17.4,
+            seats=5,
+            resale_value=61.0,
+            features={"airbags": 6, "sunroof": True, "infotainment": True},
+            dimensions={"length_mm": 3993, "boot_l": 382},
+            available_cities=ALL_METROS,
+        ),
+        "variants": [
+            ("Smart", 800000, "budget", {"sunroof": False}),
+            ("Creative", 1100000, "value", {"sunroof": True, "rear_camera": True}),
+            ("Fearless+", 1400000, "luxury", {"ventilated_seats": True, "jbl_audio": True}),
+        ],
+        "reviews": [
+            (5, "5-star GNCAP safety and a solid build.", "expert"),
+            (4, "Punchy turbo-petrol, but AMT can feel jerky.", "owner"),
+            (4, "Great value SUV for young families.", "owner"),
+        ],
+        "ownership": dict(
+            fuel_cost=350000,
+            insurance=95000,
+            maintenance=70000,
+            service=48000,
+            depreciation=300000,
+            five_year_total=863000,
+            annual_running_km=13000,
+        ),
+    },
+    {
+        "car": dict(
+            brand="Honda",
+            model="City",
+            body_type="Sedan",
+            fuel="petrol",
+            transmission="Automatic",
+            safety_rating=5,
+            base_price=1200000,
+            mileage=18.4,
+            seats=5,
+            resale_value=64.0,
+            features={"airbags": 6, "sunroof": True, "adas": True, "infotainment": True},
+            dimensions={"length_mm": 4553, "boot_l": 506},
+            available_cities=ALL_METROS,
+        ),
+        "variants": [
+            ("SV", 1200000, "budget", {"sunroof": False, "adas": False}),
+            ("VX", 1500000, "value", {"sunroof": True}),
+            ("ZX", 1700000, "luxury", {"adas": True, "ventilated_seats": True}),
+        ],
+        "reviews": [
+            (5, "Refined, comfortable, and a large boot for road trips.", "expert"),
+            (4, "Sensing ADAS works well; premium feel throughout.", "owner"),
+        ],
+        "ownership": dict(
+            fuel_cost=420000,
+            insurance=125000,
+            maintenance=85000,
+            service=65000,
+            depreciation=470000,
+            five_year_total=1165000,
+            annual_running_km=14000,
+        ),
+    },
+    {
+        "car": dict(
+            brand="Kia",
+            model="Seltos",
+            body_type="SUV",
+            fuel="diesel",
+            transmission="Automatic",
+            safety_rating=5,
+            base_price=1300000,
+            mileage=20.7,
+            seats=5,
+            resale_value=60.0,
+            features={"airbags": 6, "sunroof": True, "adas": True, "ventilated_seats": True},
+            dimensions={"length_mm": 4365, "boot_l": 433},
+            available_cities=ALL_METROS,
+        ),
+        "variants": [
+            ("HTE", 1300000, "budget", {"sunroof": False}),
+            ("HTX", 1750000, "value", {"sunroof": True, "ventilated_seats": True}),
+            ("X-Line", 2050000, "luxury", {"adas": True, "bose_audio": True}),
+        ],
+        "reviews": [
+            (5, "Torquey diesel returns great highway mileage.", "owner"),
+            (4, "Loaded with tech; ride is slightly firm.", "expert"),
+        ],
+        "ownership": dict(
+            fuel_cost=360000,
+            insurance=140000,
+            maintenance=95000,
+            service=72000,
+            depreciation=560000,
+            five_year_total=1227000,
+            annual_running_km=18000,
+        ),
+    },
+    {
+        "car": dict(
+            brand="Maruti Suzuki",
+            model="Grand Vitara",
+            body_type="SUV",
+            fuel="hybrid",
+            transmission="Automatic",
+            safety_rating=4,
+            base_price=1400000,
+            mileage=27.9,
+            seats=5,
+            resale_value=62.0,
+            features={"airbags": 6, "sunroof": True, "strong_hybrid": True, "awd": False},
+            dimensions={"length_mm": 4345, "boot_l": 373},
+            available_cities=ALL_METROS,
+        ),
+        "variants": [
+            ("Sigma", 1400000, "budget", {"sunroof": False, "strong_hybrid": False}),
+            ("Zeta", 1750000, "value", {"sunroof": True}),
+            ("Alpha", 2000000, "luxury", {"strong_hybrid": True, "ventilated_seats": True}),
+        ],
+        "reviews": [
+            (5, "Hybrid sips fuel — 27+ km/l in the city is real.", "owner"),
+            (4, "Smooth and quiet, though boot shrinks on the hybrid.", "expert"),
+        ],
+        "ownership": dict(
+            fuel_cost=240000,
+            insurance=130000,
+            maintenance=80000,
+            service=60000,
+            depreciation=490000,
+            five_year_total=1000000,
+            annual_running_km=15000,
+        ),
+    },
+    {
+        "car": dict(
+            brand="Mahindra",
+            model="XUV700",
+            body_type="SUV",
+            fuel="diesel",
+            transmission="Automatic",
+            safety_rating=5,
+            base_price=1600000,
+            mileage=16.0,
+            seats=7,
+            resale_value=63.0,
+            features={"airbags": 7, "adas": True, "panoramic_sunroof": True, "third_row": True},
+            dimensions={"length_mm": 4695, "boot_l": 240},
+            available_cities=ALL_METROS,
+        ),
+        "variants": [
+            ("MX", 1600000, "budget", {"adas": False, "third_row": False}),
+            ("AX5", 2000000, "value", {"third_row": True}),
+            ("AX7 L", 2600000, "luxury", {"adas": True, "panoramic_sunroof": True}),
+        ],
+        "reviews": [
+            (5, "Segment-leading features and a genuine 7-seater.", "expert"),
+            (5, "ADAS and space make it a superb family highway car.", "owner"),
+            (3, "Waiting periods are long and software can glitch.", "owner"),
+        ],
+        "ownership": dict(
+            fuel_cost=460000,
+            insurance=160000,
+            maintenance=110000,
+            service=85000,
+            depreciation=620000,
+            five_year_total=1435000,
+            annual_running_km=18000,
+        ),
+    },
+    {
+        "car": dict(
+            brand="Kia",
+            model="Carens",
+            body_type="MPV",
+            fuel="petrol",
+            transmission="Manual",
+            safety_rating=3,
+            base_price=1100000,
+            mileage=15.2,
+            seats=7,
+            resale_value=58.0,
+            features={"airbags": 6, "third_row": True, "infotainment": True},
+            dimensions={"length_mm": 4540, "boot_l": 216},
+            available_cities=ALL_METROS,
+        ),
+        "variants": [
+            ("Premium", 1100000, "budget", {"alloy_wheels": False}),
+            ("Prestige", 1400000, "value", {"sunroof": True, "ventilated_seats": True}),
+            ("Luxury Plus", 1700000, "luxury", {"bose_audio": True, "captain_seats": True}),
+        ],
+        "reviews": [
+            (4, "Practical, flexible seating for growing families.", "owner"),
+            (3, "3-star safety is a step behind newer rivals.", "expert"),
+        ],
+        "ownership": dict(
+            fuel_cost=400000,
+            insurance=120000,
+            maintenance=80000,
+            service=58000,
+            depreciation=440000,
+            five_year_total=1098000,
+            annual_running_km=15000,
+        ),
+    },
+    {
+        "car": dict(
+            brand="Tata",
+            model="Tiago EV",
+            body_type="Hatchback",
+            fuel="electric",
+            transmission="Automatic",
+            safety_rating=4,
+            base_price=850000,
+            mileage=0.0,
+            seats=5,
+            resale_value=48.0,
+            features={"airbags": 2, "range_km": 315, "fast_charging": True},
+            dimensions={"length_mm": 3769, "boot_l": 240},
+            available_cities=["Mumbai", "Delhi", "Bangalore", "Pune"],
+        ),
+        "variants": [
+            ("XE MR", 850000, "budget", {"fast_charge": False}),
+            ("XZ+ LR", 1150000, "value", {"fast_charge": True, "touchscreen": True}),
+        ],
+        "reviews": [
+            (5, "Cheapest way into EV life; perfect second city car.", "owner"),
+            (3, "Range drops with AC on; strictly a city runabout.", "owner"),
+        ],
+        "ownership": dict(
+            fuel_cost=60000,
+            insurance=95000,
+            maintenance=35000,
+            service=22000,
+            depreciation=380000,
+            five_year_total=592000,
+            annual_running_km=12000,
+        ),
+    },
+    {
+        "car": dict(
+            brand="Toyota",
+            model="Fortuner",
+            body_type="SUV",
+            fuel="diesel",
+            transmission="Automatic",
+            safety_rating=5,
+            base_price=3300000,
+            mileage=12.0,
+            seats=7,
+            resale_value=78.0,
+            features={"airbags": 7, "four_wheel_drive": True, "third_row": True},
+            dimensions={"length_mm": 4795, "boot_l": 296},
+            available_cities=ALL_METROS,
+        ),
+        "variants": [
+            ("4x2 AT", 3300000, "budget", {"four_wheel_drive": False}),
+            ("4x4 AT", 3900000, "value", {"four_wheel_drive": True}),
+            ("Legender", 4500000, "luxury", {"ventilated_seats": True, "jbl_audio": True}),
+        ],
+        "reviews": [
+            (5, "Unmatched road presence, reliability, and resale value.", "owner"),
+            (4, "Thirsty and pricey, but it goes anywhere.", "expert"),
+        ],
+        "ownership": dict(
+            fuel_cost=650000,
+            insurance=260000,
+            maintenance=160000,
+            service=120000,
+            depreciation=760000,
+            five_year_total=1950000,
+            annual_running_km=18000,
+        ),
+    },
 ]
 
 
 async def seed() -> None:
     async with SessionLocal() as session:
-        existing = await session.scalar(select(Car).limit(1))
-        if existing is not None:
-            print("Catalog already seeded — skipping.")
-            return
+        # Additive & idempotent: only insert cars not already present (matched by
+        # brand + model), so re-running after adding to CATALOG picks up just the
+        # new ones instead of skipping the whole catalog.
+        existing = {
+            tuple(row)
+            for row in (await session.execute(select(Car.brand, Car.model))).all()
+        }
 
+        added = 0
         for entry in CATALOG:
+            key = (entry["car"]["brand"], entry["car"]["model"])
+            if key in existing:
+                continue
+
             car = Car(**entry["car"])
             session.add(car)
             await session.flush()  # assign car.id
@@ -272,11 +596,16 @@ async def seed() -> None:
                     Review(car_id=car.id, rating=rating, body=body, source=source)
                 )
             session.add(OwnershipCost(car_id=car.id, **entry["ownership"]))
+            added += 1
 
         await session.commit()
-        print(
-            f"Seeded {len(CATALOG)} cars with variants, reviews, and ownership costs."
-        )
+        if added:
+            print(
+                f"Seeded {added} new car(s) with variants, reviews, and ownership "
+                f"costs ({len(existing)} already present)."
+            )
+        else:
+            print(f"Catalog already up to date — {len(existing)} cars, nothing to add.")
 
 
 def _car_text(car: Car) -> str:
@@ -289,12 +618,17 @@ def _car_text(car: Car) -> str:
 
 
 async def seed_embeddings() -> None:
-    """Embed cars + reviews into Qdrant. Skips gracefully without an API key."""
-    if not settings.openai_api_key:
-        print("OPENAI_API_KEY not set — skipping embedding step.")
+    """Embed cars + reviews into Qdrant. Skips gracefully without a usable key."""
+    from app.ai.embeddings import _provider, embed_texts
+
+    prov = _provider()
+    embed_key = settings.embeddings_api_key or (
+        settings.gemini_api_key if prov == "gemini" else settings.openai_api_key
+    )
+    if not embed_key:
+        print(f"No embeddings credentials for provider '{prov}' — skipping embeddings.")
         return
 
-    from app.ai.embeddings import embed_texts
     from app.ai.qdrant_client import (
         CARS_COLLECTION,
         REVIEWS_COLLECTION,
